@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:meal_app/services/favorites_service.dart';
 import '../services/api_service.dart';
 import '../models/meal.dart';
 import '../widgets/meal_card.dart';
@@ -6,8 +7,8 @@ import 'meal_detail_screen.dart';
 
 class CategoryMealsScreen extends StatefulWidget {
   final String category;
-
-  const CategoryMealsScreen({super.key, required this.category});
+  final FavoritesService favoritesService;
+  const CategoryMealsScreen({super.key, required this.category, required this.favoritesService});
 
   @override
   _CategoryMealsScreenState createState() => _CategoryMealsScreenState();
@@ -85,7 +86,7 @@ class _CategoryMealsScreenState extends State<CategoryMealsScreen> {
                       builder: (_) => MealDetailScreen(mealId: meal.id),
                     ),
                   ),
-                  child: MealCard(meal: meal, onTap: () => openMealDetailsScreen(meal),),
+                  child: MealCard(meal: meal, onTap: () => openMealDetailsScreen(meal), favoritesService: widget.favoritesService,),
                 );
               },
             ),

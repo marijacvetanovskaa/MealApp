@@ -27,7 +27,7 @@ class ApiService {
           .map((e) => Meal(
                 id: e['idMeal'],
                 strMeal: e['strMeal'],
-                strMealThumb: e['strMealThumb'],
+                strMealThumb: e['strMealThumb']
               ))
           .toList();
     } else {

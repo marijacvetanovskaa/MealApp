@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:meal_app/screens/favourite_meals_screen.dart';
+import 'package:meal_app/services/favorites_service.dart';
 import '../services/api_service.dart';
 import '../widgets/category_card.dart';
 import '../models/category.dart';
@@ -14,6 +16,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final ApiService api = ApiService();
+  final FavoritesService favoritesService = FavoritesService();
   List<Category> categories = [];
   List<Category> filtered = [];
 
@@ -55,7 +58,17 @@ class _HomeScreenState extends State<HomeScreen> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => CategoryMealsScreen(category: category,),
+        builder: (_) => CategoryMealsScreen(category: category, favoritesService: favoritesService,),
+      ),
+    );
+  }
+
+  void openFavourites() async {
+    if (!mounted) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => FavouriteMealsScreen(favoritesService: favoritesService,),
       ),
     );
   }
@@ -69,6 +82,10 @@ class _HomeScreenState extends State<HomeScreen> {
           IconButton(
             icon: const Icon(Icons.shuffle),
             onPressed: openRandomMeal,
+          ),
+          IconButton(
+            icon: const Icon(Icons.shuffle),
+            onPressed: openFavourites,
           ),
         ],
       ),
@@ -100,6 +117,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     MaterialPageRoute(
                       builder: (_) => CategoryMealsScreen(
                         category: category.strCategory,
+                        favoritesService: favoritesService,
                       ),
                     ),
                   ),

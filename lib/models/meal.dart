@@ -16,7 +16,7 @@ class Meal {
   });
 
   factory Meal.fromJson(Map<String, dynamic> json) {
-    // Генерира листа со состојки
+    
     List<String> ingredients = [];
     for (int i = 1; i <= 20; i++) {
       final ingredient = json['strIngredient$i'];
@@ -32,7 +32,7 @@ class Meal {
       strMealThumb: json['strMealThumb'],
       strInstructions: json['strInstructions'],
       strYoutube: json['strYoutube'],
-      ingredients: ingredients,
+      ingredients: ingredients
     );
   }
 }
